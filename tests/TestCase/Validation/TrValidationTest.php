@@ -53,6 +53,9 @@ class TrValidationTest extends TestCase
         $this->assertTrue(TrValidation::personId('15315680458'));
         $this->assertTrue(TrValidation::personId('49972028292'));
         $this->assertTrue(TrValidation::personId('31216166938'));
+        // 7 * 4 - 36 is negative; the 10th digit must be computed with a non-negative modulo
+        $this->assertTrue(TrValidation::personId('19191909122'));
+        $this->assertFalse(TrValidation::personId('19191909182'));
         $this->assertFalse(TrValidation::personId('31216166930'));
         $this->assertFalse(TrValidation::personId('01216166930'));
         $this->assertFalse(TrValidation::personId('31216166931'));
