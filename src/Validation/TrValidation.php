@@ -63,8 +63,12 @@ class TrValidation extends LocalizedValidation
 
         $even = (int)$tckn[0] + (int)$tckn[2] + (int)$tckn[4] + (int)$tckn[6] + (int)$tckn[8];
         $odd = (int)$tckn[1] + (int)$tckn[3] + (int)$tckn[5] + (int)$tckn[7];
-        $check = ($even * 7) - $odd;
-        if ($check % 10 !== (int)$tckn[9]) {
+        // PHP's % keeps the sign of the dividend, so normalize to 0-9.
+        $check = (($even * 7) - $odd) % 10;
+        if ($check < 0) {
+            $check += 10;
+        }
+        if ($check !== (int)$tckn[9]) {
             return false;
         }
 
