@@ -65,11 +65,15 @@ class TwValidationTest extends TestCase
      */
     public function testPersonId()
     {
-        $this->assertTrue(TwValidation::personId('Y100000001'));
+        $this->assertTrue(TwValidation::personId('Y100000000'));
         $this->assertTrue(TwValidation::personId('K164729166'));
         $this->assertTrue(TwValidation::personId('U267825932'));
         $this->assertTrue(TwValidation::personId('O257854301'));
         $this->assertTrue(TwValidation::personId('Q175232776'));
+
+        // The check digit is 0
+        $this->assertTrue(TwValidation::personId('A100000010'));
+        $this->assertFalse(TwValidation::personId('A100000011'));
     }
 
     /**
@@ -97,5 +101,12 @@ class TwValidationTest extends TestCase
         $this->assertTrue(TwValidation::ubn('70433803'));
         $this->assertTrue(TwValidation::ubn('70445786'));
         $this->assertTrue(TwValidation::ubn('70460815'));
+
+        // Issued since 2023, when the sum only has to be divisible by 5
+        $this->assertTrue(TwValidation::ubn('00205751'));
+        $this->assertTrue(TwValidation::ubn('60562084'));
+        $this->assertTrue(TwValidation::ubn('60543377'));
+        $this->assertFalse(TwValidation::ubn('00205752'));
+        $this->assertFalse(TwValidation::ubn('60562085'));
     }
 }
