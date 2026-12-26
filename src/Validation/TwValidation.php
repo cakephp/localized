@@ -81,15 +81,18 @@ class TwValidation extends LocalizedValidation
             $checksum += (int)$check[$i] * (9 - $i);
         }
 
-        return substr(strval(10 - ($checksum % 10)), 0, 1) === $check[9];
+        return ($checksum + (int)$check[9]) % 10 === 0;
     }
 
     /**
      * Checks unified business number for Taiwan.
      *
+     * Since April 2023 the weighted sum has to be divisible by 5 instead of 10.
+     *
      * @param string $check The value to check.
      * @return bool Success.
      * @link https://herolin.mine.nu/entry/is-valid-TW-company-ID
+     * @link https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283
      */
     public static function ubn(string $check): bool
     {
@@ -104,7 +107,7 @@ class TwValidation extends LocalizedValidation
             $intSum += $intAddition;
         }
 
-        return ($intSum % 10 === 0) || ($intSum % 10 === 9 && (int)$check[6] === 7);
+        return ($intSum % 5 === 0) || ($intSum % 5 === 4 && (int)$check[6] === 7);
     }
 
     /**
